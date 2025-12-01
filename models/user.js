@@ -10,10 +10,15 @@ module.exports = (sequelize, DataTypes) => {
     }
     User.init({
         name: DataTypes.STRING,
-        email: {
+        kk: {
             type: DataTypes.STRING,
             unique: true,
             allowNull: false
+        },
+        email: {
+            type: DataTypes.STRING,
+            unique: false,
+            allowNull: true
         },
         password: {
             type: DataTypes.STRING,

@@ -4,6 +4,7 @@ const { User } = require('./models');
 async function generateAdmin() {
     try {
         const payload = {
+            kk: '0000000000000001',
             email: 'admin@example.com',
             password: bcrypt.hashSync('testadmin', 10),
             name: 'Admin RT',

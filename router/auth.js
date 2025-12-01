@@ -4,17 +4,17 @@ const validator = require('express-validator')
 const authenticated = require('../middlewares/auth')
 const router = express.Router()
 const payloadValidation = require('../middlewares/payload-validation')
-const {body} = require('express-validator')
+const { body } = require('express-validator')
 
 
 router.post('/register', [
-    body('email').notEmpty().withMessage('Email required').isEmail().withMessage('Email not valid'),
+    body('kk').notEmpty().withMessage('KK required').isNumeric().withMessage('KK must be numeric'),
     body('password').notEmpty().withMessage('Password required'),
     body('name').notEmpty().withMessage('name required')
 ], payloadValidation, Controller.signUp)
 
 router.post('/login', [
-    body('email').notEmpty().withMessage('Email required').isEmail().withMessage('Email not valid'),
+    body('kk').notEmpty().withMessage('KK required'),
     body('password').notEmpty().withMessage('Password required')
 ], payloadValidation, Controller.login)
 

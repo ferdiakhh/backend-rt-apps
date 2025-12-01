@@ -2,9 +2,11 @@
 const { User } = require("../models")
 
 module.exports = class UserService {
-    static async findOneByEmail(email) {
+
+
+    static async findOneByKk(kk) {
         try {
-            const user = await User.findOne({ where: { email } })
+            const user = await User.findOne({ where: { kk } })
             return user
         } catch (error) {
             return null

@@ -11,15 +11,15 @@ module.exports = class AuthController {
     static async signUp(req, res) {
         try {
             const { body } = req
-            const { email, password, name } = body
+            const { kk, password, name } = body
 
-            const userExist = await User.findOne({ where: { email } })
+            const userExist = await User.findOne({ where: { kk } })
             if (userExist) {
-                return res.status(400).json({ error: 'Account with the same email already exist' })
+                return res.status(400).json({ error: 'Account with the same KK already exist' })
             }
 
             const payload = {
-                email,
+                kk,
                 password: bcrypt.hashSync(password, 10),
                 name,
                 role: 'user'
@@ -38,9 +38,9 @@ module.exports = class AuthController {
 
     static async login(req, res) {
         const { body } = req
-        const { email, password, fcmToken } = body
+        const { kk, password, fcmToken } = body
         try {
-            const user = await UserService.findOneByEmail(email)
+            const user = await UserService.findOneByKk(kk)
             if (!user || !(await bcrypt.compare(password, user.password))) {
                 return res.status(400)
                     .json({
